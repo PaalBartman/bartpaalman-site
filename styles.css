@@ -49,6 +49,7 @@ h3 { font-size: 1.125rem; margin: 0; }
 .hero img { width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 1px solid var(--line); }
 .hero .role { font-size: 1.25rem; margin: 0; }
 .hero .focus { color: var(--muted); margin: 0.25rem 0 2rem; }
+.menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 
 /* Portfolio */
 .summary { font-size: 1.125rem; color: var(--muted); margin: 0 0 0.5rem; }
