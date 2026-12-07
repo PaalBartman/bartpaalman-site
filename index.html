@@ -3,31 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bart Paalman</title>
-<meta name="description" content="Bart Paalman: SAP Business One consultant, Warehousing &amp; Logistics.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231c1c1c'/%3E%3Ctext x='8' y='12' font-size='10' font-family='sans-serif' text-anchor='middle' fill='%23fafaf8'%3EBP%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add("js")</script>
+<title>Bart Paalman</title>
+<meta name="description" content="Bart Paalman: SAP Business One consultant, warehouse-applicaties.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232540a8'/%3E%3Ctext x='8' y='12' font-size='10' font-family='sans-serif' text-anchor='middle' fill='%23ffffff'%3EBP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="home.css">
 </head>
-<body class="landing">
-<div class="container">
-<header class="top">
+<body>
+<header>
+<div class="brand">Bart Paalman</div>
 <div class="lang-switch" role="group" aria-label="Taal / Language">
 <button type="button" data-lang="nl" aria-pressed="true">NL</button>
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
 </div>
 </header>
-<main class="hero">
-<img src="photo.jpg" alt="Bart Paalman" width="160" height="160">
+<main>
+<section class="banner">
+<img class="photo" src="photo.jpg" alt="Bart Paalman" width="140" height="140">
 <h1>Bart Paalman</h1>
-<p class="role" data-nl="Medior consultant Warehousing &amp; Logistics" data-en="Mid-level consultant, Warehousing &amp; Logistics">Medior consultant Warehousing &amp; Logistics</p>
-<p class="focus" data-nl="SAP Business One · Warehouse-applicaties en warehouseprocessen" data-en="SAP Business One · Warehouse applications and warehouse processes">SAP Business One · Warehouse-applicaties en warehouseprocessen</p>
-<nav class="menu" aria-label="Menu">
-<!-- MODULES: elke knop opent een eigen onderdeel. Nieuwe knop = kopieer de regel hieronder. -->
-<a class="btn" href="cv.html" data-nl="Mijn CV" data-en="My CV">Mijn CV</a>
-</nav>
-</main>
+<p class="role" data-nl="SAP Business One consultant · warehouse-applicaties" data-en="SAP Business One consultant · warehouse applications">SAP Business One consultant · warehouse-applicaties</p>
+<!-- PLACEHOLDER -->
+<p class="summary" data-nl="Welkom! Ik ben Bart. Naast mijn werk als SAP-consultant bouw ik leuke projecten, en er komen er steeds meer bij. Hieronder vind je mijn CV in het midden, en daaromheen de side projecten waar ik mee bezig ben of aan denk." data-en="Welcome! I&#x27;m Bart. Alongside my work as an SAP consultant I build fun projects, and more keep coming. Below you&#x27;ll find my CV in the middle, surrounded by the side projects I&#x27;m working on or thinking about.">Welkom! Ik ben Bart. Naast mijn werk als SAP-consultant bouw ik leuke projecten, en er komen er steeds meer bij. Hieronder vind je mijn CV in het midden, en daaromheen de side projecten waar ik mee bezig ben of aan denk.</p>
+</section>
+
+<h2 data-nl="Mijn CV en side projecten" data-en="My CV and side projects">Mijn CV en side projecten</h2>
+
+<div class="web">
+<!-- PROTOTYPE: bubbel-stijl voor side projecten, test 1 -->
+<div class="node left n1 is-bubble"><button type="button" class="bubble"><span class="bubble-label" data-nl="Test 1" data-en="Test 1">Test 1</span><span class="dot" aria-hidden="true"></span></button></div>
+<!-- SIDE PROJECT: bruiloft -->
+<div class="node left n2 is-bubble"><a class="bubble bubble-photo" href="bruiloft/index.html"><span class="bubble-label" data-nl="Bruiloft Maxime &amp; Bart" data-en="Wedding Maxime &amp; Bart">Bruiloft Maxime &amp; Bart</span><span class="dot" aria-hidden="true"></span></a></div>
+<!-- PLACEHOLDER -->
+<div class="node left n3"><h3 data-nl="Side project 3" data-en="Side project 3">Side project 3</h3><p data-nl="Naam en beschrijving volgen." data-en="Name and description to follow.">Naam en beschrijving volgen.</p></div>
+
+<div class="center">
+<h3 data-nl="Mijn CV" data-en="My CV">Mijn CV</h3>
+<!-- CONCEPT: korte samenvatting van het CV, aan te passen -->
+<p class="cv-summary" data-nl="Medior SAP Business One consultant bij Aiden, gespecialiseerd in warehousing en logistiek. Ik begeleid implementaties, migraties en cleanstarts van begin tot eind, van inventarisatie tot oplevering en training. Daarvoor werkte ik bij Kuehne + Nagel, waardoor ik de werkvloer van binnenuit ken." data-en="Mid-level SAP Business One consultant at Aiden, specialised in warehousing and logistics. I guide implementations, migrations and clean starts from start to finish, from requirements analysis to handover and training. Before that I worked at Kuehne + Nagel, so I know the warehouse floor from the inside.">Medior SAP Business One consultant bij Aiden, gespecialiseerd in warehousing en logistiek. Ik begeleid implementaties, migraties en cleanstarts van begin tot eind, van inventarisatie tot oplevering en training. Daarvoor werkte ik bij Kuehne + Nagel, waardoor ik de werkvloer van binnenuit ken.</p>
+<a class="btn" href="cv.html" data-nl="Mijn CV openen →" data-en="Open my CV →">Mijn CV openen →</a>
+<div class="tags-label" data-nl="Voorstel voor tags, later te gebruiken om te filteren:" data-en="Suggested tags, to be used for filtering later:">Voorstel voor tags, later te gebruiken om te filteren:</div>
+<div class="tags">
+<span class="tag" data-nl="Management" data-en="Management">Management</span>
+<span class="tag" data-nl="Projectmanagement" data-en="Project management">Projectmanagement</span>
+<span class="tag" data-nl="Logistiek" data-en="Logistics">Logistiek</span>
+<span class="tag" data-nl="Warehouse" data-en="Warehouse">Warehouse</span>
+<span class="tag" data-nl="Begeleiding" data-en="Coaching">Begeleiding</span>
+<span class="tag" data-nl="SAP Business One" data-en="SAP Business One">SAP Business One</span>
+<span class="tag" data-nl="Migratie" data-en="Migration">Migratie</span>
+<span class="tag" data-nl="SQL" data-en="SQL">SQL</span>
 </div>
+</div>
+
+<!-- PLACEHOLDER -->
+<div class="node right n4"><h3 data-nl="Side project 4" data-en="Side project 4">Side project 4</h3><p data-nl="Naam en beschrijving volgen." data-en="Name and description to follow.">Naam en beschrijving volgen.</p></div>
+<!-- PLACEHOLDER -->
+<div class="node right n5"><h3 data-nl="Side project 5" data-en="Side project 5">Side project 5</h3><p data-nl="Naam en beschrijving volgen." data-en="Name and description to follow.">Naam en beschrijving volgen.</p></div>
+<!-- PLACEHOLDER -->
+<div class="node right n6"><h3 data-nl="Side project 6" data-en="Side project 6">Side project 6</h3><p data-nl="Naam en beschrijving volgen." data-en="Name and description to follow.">Naam en beschrijving volgen.</p></div>
+</div>
+
+<!-- PLACEHOLDER -->
+<p class="construction" data-nl="Deze site is een hobbyproject en altijd in aanbouw. Nieuwe side projecten komen erbij zodra ze af zijn. Foto en teksten zijn nog tijdelijk." data-en="This site is a hobby project and always under construction. New side projects are added once they are finished. Photo and texts are still temporary.">Deze site is een hobbyproject en altijd in aanbouw. Nieuwe side projecten komen erbij zodra ze af zijn. Foto en teksten zijn nog tijdelijk.</p>
+</main>
 <script src="script.js" defer></script>
 </body>
 </html>

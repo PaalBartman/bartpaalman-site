@@ -8,9 +8,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231c1c1c'/%3E%3Ctext x='8' y='12' font-size='10' font-family='sans-serif' text-anchor='middle' fill='%23fafaf8'%3EBP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add("js")</script>
+<script type="application/json" id="tag-defs">{"tags":[{"id":"management","nl":"Management","en":"Management","keywords":["management","voorzitter","vicevoorzitter","penningmeester","bestuur","leidinggevende","leiding","verantwoordelijk","chair","treasurer","board","responsib"]},{"id":"projectmanagement","nl":"Projectmanagement","en":"Project management","keywords":["project","oplevering","implementatie","planning","stakeholder","handover","implementation"]},{"id":"logistiek","nl":"Logistiek","en":"Logistics","keywords":["logistiek","logistic","voorraad","inslag","uitslag","crossdock","transport","stock","inventory","inbound","outbound","supply chain"]},{"id":"warehouse","nl":"Warehouse","en":"Warehouse","keywords":["warehouse","magazijn","wms","picken","gepickt","scanner","cycle count","locatie","picking"]},{"id":"begeleiding","nl":"Begeleiding","en":"Coaching","keywords":["begeleid","training","trainen","junior","leiding","welpen","scouts","coach","mentor","guid","train"]},{"id":"sap-b1","nl":"SAP Business One","en":"SAP Business One","keywords":["sap business one","sap b1","sap"]},{"id":"migratie","nl":"Migratie","en":"Migration","keywords":["migrati","cleanstart","clean start","upgrade","exact","ecc","sage","overzetten"]},{"id":"sql","nl":"SQL","en":"SQL","keywords":["sql","query","queries","rapportage","report"]}]}</script>
 </head>
 <body>
-<div class="container">
+<div class="container cv-container">
 <header class="top">
 <a href="index.html" data-nl="← Home" data-en="← Home">← Home</a>
 <div class="lang-switch" role="group" aria-label="Taal / Language">
@@ -18,6 +19,7 @@
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
 </div>
 </header>
+<div class="cv-layout">
 <main>
 <!--
   MODULES: elk onderdeel van de CV is een eigen blok.
@@ -28,7 +30,7 @@
     <h3 data-nl="Titel" data-en="Title">Titel</h3>
     <p class="meta" data-nl="Rol · periode" data-en="Role · period">Rol · periode</p>
     <div class="topics">
-      <button class="topic" type="button" aria-expanded="false" aria-controls="topic-X-1" data-nl="Onderwerp" data-en="Topic">Onderwerp</button>
+      <button class="topic" type="button" aria-expanded="false" aria-controls="topic-X-1" data-tags="" data-nl="Onderwerp" data-en="Topic">Onderwerp</button>
     </div>
     <div class="topic-panel" id="topic-X-1" hidden>
       <h4 data-nl="Onderwerp" data-en="Topic">Onderwerp</h4>
@@ -36,19 +38,29 @@
     </div>
   </section>
 -->
+<div class="cv-intro">
+<img class="cv-photo" src="photo.jpg" alt="Bart Paalman" width="96" height="96">
+<div>
 <h1>Bart Paalman</h1>
-<p class="summary" data-nl="Medior consultant bij Aiden, gespecialiseerd in SAP Business One voor warehousing en logistiek. Ik richt warehouseprocessen en -applicaties in en werk met SQL." data-en="Mid-level consultant at Aiden, specialised in SAP Business One for warehousing and logistics. I configure warehouse processes and applications and work with SQL.">Medior consultant bij Aiden, gespecialiseerd in SAP Business One voor warehousing en logistiek. Ik richt warehouseprocessen en -applicaties in en werk met SQL.</p>
+<!-- DYNAMISCH: deze samenvatting wordt opgebouwd uit de bovenste werkervaring (script.js) -->
+<p class="summary" id="cv-summary" data-nl="Medior consultant bij Aiden, gespecialiseerd in SAP Business One voor warehousing en logistiek. Ik richt warehouseprocessen en -applicaties in en werk met SQL." data-en="Mid-level consultant at Aiden, specialised in SAP Business One for warehousing and logistics. I configure warehouse processes and applications and work with SQL.">Medior consultant bij Aiden, gespecialiseerd in SAP Business One voor warehousing en logistiek. Ik richt warehouseprocessen en -applicaties in en werk met SQL.</p>
+</div>
+</div>
 <p class="meta hint" data-nl="Klik op een onderwerp voor meer informatie." data-en="Click a topic for more information.">Klik op een onderwerp voor meer informatie.</p>
+<section class="tag-filter" id="tag-filter" aria-labelledby="tag-filter-title" hidden>
+<h2 id="tag-filter-title" data-nl="Wat wil je weten over Bart?" data-en="What would you like to know about Bart?">Wat wil je weten over Bart?</h2>
+<div class="tag-filter-list" role="group" aria-labelledby="tag-filter-title"></div>
+</section>
 
-<h2 data-nl="Werkervaring" data-en="Work experience">Werkervaring</h2>
+<h2 id="werkervaring" data-nl="Werkervaring" data-en="Work experience">Werkervaring</h2>
 <section class="experience">
 <h3 data-nl="Aiden" data-en="Aiden">Aiden</h3>
 <p class="meta" data-nl="Medior consultant Warehousing &amp; Logistics · sinds 06/2025" data-en="Mid-level consultant, Warehousing &amp; Logistics · since 06/2025">Medior consultant Warehousing &amp; Logistics · sinds 06/2025</p>
 <p class="meta" data-nl="Eerder: Junior SAP Business One consultant · 06/2022 – 06/2025" data-en="Previously: Junior SAP Business One consultant · 06/2022 – 06/2025">Eerder: Junior SAP Business One consultant · 06/2022 – 06/2025</p>
 <div class="topics">
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-1-1" data-nl="Logistiek" data-en="Logistics">Logistiek</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-1-2" data-nl="SAP/ERP-migraties" data-en="SAP/ERP migrations">SAP/ERP-migraties</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-1-3" data-nl="Projectmanagement" data-en="Project management">Projectmanagement</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-1-1" data-tags="logistiek warehouse sap-b1 projectmanagement" data-nl="Logistiek" data-en="Logistics">Logistiek</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-1-2" data-tags="migratie sap-b1 sql" data-nl="SAP/ERP-migraties" data-en="SAP/ERP migrations">SAP/ERP-migraties</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-1-3" data-tags="projectmanagement begeleiding migratie sap-b1" data-nl="Projectmanagement" data-en="Project management">Projectmanagement</button>
 </div>
 <div class="topic-panel" id="topic-1-1" hidden>
 <h4 data-nl="Logistiek" data-en="Logistics">Logistiek</h4>
@@ -76,31 +88,46 @@
 <h3 data-nl="Kuehne + Nagel Zwolle" data-en="Kuehne + Nagel Zwolle">Kuehne + Nagel Zwolle</h3>
 <p class="meta" data-nl="Voorraadbeheerder · 09/2014 – 11/2021 (fulltime tot 09/2017, daarna parttime)" data-en="Inventory controller · 09/2014 – 11/2021 (full-time until 09/2017, then part-time)">Voorraadbeheerder · 09/2014 – 11/2021 (fulltime tot 09/2017, daarna parttime)</p>
 <div class="topics">
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-2-1" data-nl="Voorraadadministratie" data-en="Inventory administration">Voorraadadministratie</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-2-2" data-nl="Nachtdiensten en cycle counts" data-en="Night shifts and cycle counts">Nachtdiensten en cycle counts</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-2-3" data-nl="Hoe ik begon" data-en="How I started">Hoe ik begon</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-2-1" data-tags="logistiek warehouse begeleiding" data-nl="Voorraadadministratie" data-en="Inventory administration">Voorraadadministratie</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-2-2" data-tags="warehouse logistiek" data-nl="Nachtdiensten en cycle counts" data-en="Night shifts and cycle counts">Nachtdiensten en cycle counts</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-2-3" data-tags="" data-nl="Hoe ik begon" data-en="How I started">Hoe ik begon</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-2-4" data-tags="" data-nl="Wat ik er leerde" data-en="What I learned">Wat ik er leerde</button>
 </div>
 <div class="topic-panel" id="topic-2-1" hidden>
 <h4 data-nl="Voorraadadministratie" data-en="Inventory administration">Voorraadadministratie</h4>
-<p data-nl="Ruim drie jaar fulltime op het Proces Bureau: voorraadadministratie van inkomende en uitgaande logistiek in het voorraadsysteem." data-en="A good three years full-time at the Process Office: inventory administration of inbound and outbound logistics in the inventory system.">Ruim drie jaar fulltime op het Proces Bureau: voorraadadministratie van inkomende en uitgaande logistiek in het voorraadsysteem.</p>
+<p data-nl="Ruim drie jaar fulltime op het Proces Bureau, in een functie op mbo 4+/hbo-startersniveau, terwijl ik mijn hbo toen nog niet had afgerond. Ik was verantwoordelijk voor het doorvoeren van voorraadtransacties van de inkomende en uitgaande logistiek in het WMS Avalanche en werkte daarnaast in RVOS, het oude MS-DOS-voorraadsysteem van Albert Heijn. Ook zorgde ik dat de planning op orde was. Omdat ik veel ervaring had opgebouwd, leidde ik ook collega&#x27;s op." data-en="More than three years full-time at the Process Office, in a role at senior vocational (MBO 4+) / graduate-entry level, while I had not yet finished my degree. I was responsible for processing stock transactions for inbound and outbound logistics in the Avalanche WMS, and also worked in RVOS, Albert Heijn&#x27;s old MS-DOS stock system. I also kept the planning in order. Because I had built up a lot of experience, I also trained colleagues.">Ruim drie jaar fulltime op het Proces Bureau, in een functie op mbo 4+/hbo-startersniveau, terwijl ik mijn hbo toen nog niet had afgerond. Ik was verantwoordelijk voor het doorvoeren van voorraadtransacties van de inkomende en uitgaande logistiek in het WMS Avalanche en werkte daarnaast in RVOS, het oude MS-DOS-voorraadsysteem van Albert Heijn. Ook zorgde ik dat de planning op orde was. Omdat ik veel ervaring had opgebouwd, leidde ik ook collega&#x27;s op.</p>
 </div>
 <div class="topic-panel" id="topic-2-2" hidden>
 <h4 data-nl="Nachtdiensten en cycle counts" data-en="Night shifts and cycle counts">Nachtdiensten en cycle counts</h4>
-<p data-nl="In de nachtdiensten voerde ik voorraadtellingen en cycle counts uit. Nauwkeurigheid was een van de belangrijkste dingen in het werk." data-en="During night shifts I carried out stock counts and cycle counts. Accuracy was one of the most important things in the job.">In de nachtdiensten voerde ik voorraadtellingen en cycle counts uit. Nauwkeurigheid was een van de belangrijkste dingen in het werk.</p>
+<p data-nl="Op een gegeven moment mocht ik doorgroeien naar de nachtdienst, toen echt een stap omhoog. Daar werkte ik met de meest ervaren mensen van het Proces Bureau en voerde ik voorraadtellingen en cycle counts uit. Ik zag hoe cruciaal het is dat de data in het systeem klopt met wat er op de vloer staat. Een verantwoordelijke functie, en hier ontstond mijn interesse in de techniek en de logistiek achter het proces." data-en="At some point I was given the chance to move up to the night shift, a real step up at the time. There I worked with the most experienced people of the Process Office and carried out stock counts and cycle counts. I saw how crucial it is that the data in the system matches what is actually on the floor. It was a responsible role, and it is where my interest in the technology and logistics behind the process took off.">Op een gegeven moment mocht ik doorgroeien naar de nachtdienst, toen echt een stap omhoog. Daar werkte ik met de meest ervaren mensen van het Proces Bureau en voerde ik voorraadtellingen en cycle counts uit. Ik zag hoe cruciaal het is dat de data in het systeem klopt met wat er op de vloer staat. Een verantwoordelijke functie, en hier ontstond mijn interesse in de techniek en de logistiek achter het proces.</p>
 </div>
 <div class="topic-panel" id="topic-2-3" hidden>
 <h4 data-nl="Hoe ik begon" data-en="How I started">Hoe ik begon</h4>
-<p data-nl="Via een kennis op de werkvloer gekomen. Na bijna twee maanden hielp ik circa drie maanden bij de Technische Dienst, daarna stroomde ik door naar het Proces Bureau." data-en="I started on the shop floor through an acquaintance. After almost two months I helped the Technical Service for about three months, then moved on to the Process Office.">Via een kennis op de werkvloer gekomen. Na bijna twee maanden hielp ik circa drie maanden bij de Technische Dienst, daarna stroomde ik door naar het Proces Bureau.</p>
+<p data-nl="Op mijn 18e begon ik bij Kuehne + Nagel, nadat ik met mijn studie was gestopt. Het was mijn eerste echte baan en ik kwam binnen via een kennis. De eerste maanden was ik loopjongen op de werkvloer: van afval storten tot goederen verplaatsen op het dock. Toen vroeg de on-site planner en teamleider van uitzendbureau Timing of ik wel op de juiste plek zat, en bood hij me een tijdelijke plek aan als helper bij de Technische Dienst. Daar zorgde ik twintig uur per week dat planning, administratie en inkoop op orde waren. Na drie maanden liep die functie af en stelde hij voor om door te stromen naar het Proces Bureau." data-en="I started at Kuehne + Nagel at 18, after leaving my studies. It was my first real job, and I got in through an acquaintance. For the first months I was a runner on the warehouse floor, doing everything from taking out waste to moving goods on the dock. Then the on-site planner and team lead from the Timing employment agency asked whether I was in the right place and offered me a temporary role as an assistant at the Technical Service. There, twenty hours a week, I made sure planning, administration and purchasing were in order. When that role ended after three months, he suggested I move on to the Process Office.">Op mijn 18e begon ik bij Kuehne + Nagel, nadat ik met mijn studie was gestopt. Het was mijn eerste echte baan en ik kwam binnen via een kennis. De eerste maanden was ik loopjongen op de werkvloer: van afval storten tot goederen verplaatsen op het dock. Toen vroeg de on-site planner en teamleider van uitzendbureau Timing of ik wel op de juiste plek zat, en bood hij me een tijdelijke plek aan als helper bij de Technische Dienst. Daar zorgde ik twintig uur per week dat planning, administratie en inkoop op orde waren. Na drie maanden liep die functie af en stelde hij voor om door te stromen naar het Proces Bureau.</p>
+</div>
+<div class="topic-panel" id="topic-2-4" hidden>
+<h4 data-nl="Wat ik er leerde" data-en="What I learned">Wat ik er leerde</h4>
+<p data-nl="Ik was jong en heb daar echt leren doorpakken en hard werken. Ik leerde hoe mensen op de werkvloer denken en werken, hoe je met ze communiceert en hoe je een abstract systeem in begrijpelijke taal uitlegt, zodat medewerkers zelf kunnen meedenken over hun proces. Vanaf 2017 werkte ik parttime: na ruim drie jaar wilde ik meer en ben ik weer gaan studeren. Doordat ik studie en stage combineerde met dit werk, kon ik de theorie steeds aan de praktijk koppelen." data-en="I was young and really learned to work hard and follow through. I learned how people on the warehouse floor think and work, how to communicate with them and how to explain an abstract system in plain language, so that staff can think along about their own process. From 2017 I worked part-time: after more than three years I wanted more and went back to studying. Because I combined my studies and internship with this job, I could always link theory to practice.">Ik was jong en heb daar echt leren doorpakken en hard werken. Ik leerde hoe mensen op de werkvloer denken en werken, hoe je met ze communiceert en hoe je een abstract systeem in begrijpelijke taal uitlegt, zodat medewerkers zelf kunnen meedenken over hun proces. Vanaf 2017 werkte ik parttime: na ruim drie jaar wilde ik meer en ben ik weer gaan studeren. Doordat ik studie en stage combineerde met dit werk, kon ik de theorie steeds aan de praktijk koppelen.</p>
 </div>
 </section>
+
+<h2 data-nl="Opleiding en certificering" data-en="Education and certification">Opleiding en certificering</h2>
 <section class="experience">
-<h3 data-nl="Stage-opdrachten en afstuderen" data-en="Internships and graduation">Stage-opdrachten en afstuderen</h3>
-<p class="meta" data-nl="Stage- en onderzoeksopdrachten bij bedrijven" data-en="Internship and research assignments at companies">Stage- en onderzoeksopdrachten bij bedrijven</p>
+<h3 data-nl="Hogeschool Windesheim" data-en="Windesheim University of Applied Sciences">Hogeschool Windesheim</h3>
+<p class="meta" data-nl="Technische Bedrijfskunde · 09/2017 – 05/2022" data-en="Industrial Engineering &amp; Management (Technische Bedrijfskunde) · 09/2017 – 05/2022">Technische Bedrijfskunde · 09/2017 – 05/2022</p>
 <div class="topics">
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-3-1" data-nl="Thales Hengelo" data-en="Thales Hengelo">Thales Hengelo</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-3-2" data-nl="Kuehne + Nagel Utrecht" data-en="Kuehne + Nagel Utrecht">Kuehne + Nagel Utrecht</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-3-3" data-nl="Rollepaal Dedemsvaart" data-en="Rollepaal Dedemsvaart">Rollepaal Dedemsvaart</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-3-4" data-nl="MOGEMA &#x27;t Harde" data-en="MOGEMA &#x27;t Harde">MOGEMA &#x27;t Harde</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-6-1" data-tags="logistiek" data-nl="Over de opleiding" data-en="About the programme">Over de opleiding</button>
+</div>
+<p class="topics-label" data-nl="Stage-opdrachten en afstuderen" data-en="Internships and graduation">Stage-opdrachten en afstuderen</p>
+<div class="topics">
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-3-1" data-tags="" data-nl="Thales Hengelo" data-en="Thales Hengelo">Thales Hengelo</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-3-2" data-tags="warehouse logistiek" data-nl="Kuehne + Nagel Utrecht" data-en="Kuehne + Nagel Utrecht">Kuehne + Nagel Utrecht</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-3-3" data-tags="logistiek" data-nl="Rollepaal Dedemsvaart" data-en="Rollepaal Dedemsvaart">Rollepaal Dedemsvaart</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-3-4" data-tags="" data-nl="MOGEMA &#x27;t Harde" data-en="MOGEMA &#x27;t Harde">MOGEMA &#x27;t Harde</button>
+</div>
+<div class="topic-panel" id="topic-6-1" hidden>
+<h4 data-nl="Over de opleiding" data-en="About the programme">Over de opleiding</h4>
+<p data-nl="Bij Technische Bedrijfskunde vond ik procesoptimalisatie, logistiek en de groepsprojecten het leukst. Ik leerde analyseren wat een wens precies is en die uit te werken tot een concrete oplossing. Door het werken in groepen zag ik hoe cruciaal communicatie is en welke impact die heeft. Tijdens mijn minors merkte ik dat mijn interesse vooral lag bij IT-procesoptimalisatie en changemanagement." data-en="In Industrial Engineering &amp; Management I enjoyed process optimisation, logistics and the group projects most. I learned to analyse what a need really is and to work it out into a concrete solution. Working in groups showed me how crucial communication is and the impact it has. During my minors I noticed that my interest lay mainly in IT process optimisation and change management.">Bij Technische Bedrijfskunde vond ik procesoptimalisatie, logistiek en de groepsprojecten het leukst. Ik leerde analyseren wat een wens precies is en die uit te werken tot een concrete oplossing. Door het werken in groepen zag ik hoe cruciaal communicatie is en welke impact die heeft. Tijdens mijn minors merkte ik dat mijn interesse vooral lag bij IT-procesoptimalisatie en changemanagement.</p>
 </div>
 <div class="topic-panel" id="topic-3-1" hidden>
 <h4 data-nl="Thales Hengelo" data-en="Thales Hengelo">Thales Hengelo</h4>
@@ -119,29 +146,30 @@
 <p data-nl="Afstudeeronderzoek naar de implementatie van een PLM-systeem." data-en="Graduation research on the implementation of a PLM system.">Afstudeeronderzoek naar de implementatie van een PLM-systeem.</p>
 </div>
 </section>
-
-<h2 data-nl="Opleiding en certificering" data-en="Education and certification">Opleiding en certificering</h2>
+<section class="experience">
+<h3 data-nl="Certificaten" data-en="Certificates">Certificaten</h3>
 <ul class="plain-list">
-<li data-nl="Hogeschool Windesheim · Technische Bedrijfskunde · 09/2017 – 05/2022" data-en="Hogeschool Windesheim · Technische Bedrijfskunde (Industrial Engineering &amp; Management) · 09/2017 – 05/2022">Hogeschool Windesheim · Technische Bedrijfskunde · 09/2017 – 05/2022</li>
-<li data-nl="SAP Business One Certified Application Associate" data-en="SAP Business One Certified Application Associate">SAP Business One Certified Application Associate</li>
+<li data-tags="sap-b1" data-nl="SAP Business One Certified Application Associate" data-en="SAP Business One Certified Application Associate">SAP Business One Certified Application Associate</li>
+<li data-tags="" data-nl="Cambridge English C1 (Advanced)" data-en="Cambridge English C1 (Advanced)">Cambridge English C1 (Advanced)</li>
 </ul>
+</section>
 
 <h2 data-nl="Talen en competenties" data-en="Languages and competencies">Talen en competenties</h2>
 <ul class="plain-list">
-<li data-nl="Nederlands: moedertaal" data-en="Dutch: native">Nederlands: moedertaal</li>
-<li data-nl="Engels: vloeiend (Cambridge C1)" data-en="English: fluent (Cambridge C1)">Engels: vloeiend (Cambridge C1)</li>
+<li data-tags="" data-nl="Nederlands: moedertaal" data-en="Dutch: native">Nederlands: moedertaal</li>
+<li data-tags="" data-nl="Engels: vloeiend" data-en="English: fluent">Engels: vloeiend</li>
 </ul>
-<p data-nl="Analyserend vermogen · Contactgericht · Flexibel · Kritisch · Energiek · Netwerken · Ruimdenkend" data-en="Analytical · People-oriented · Flexible · Critical thinker · Energetic · Networking · Open-minded">Analyserend vermogen · Contactgericht · Flexibel · Kritisch · Energiek · Netwerken · Ruimdenkend</p>
+<p data-tags="" data-nl="Analyserend vermogen · Contactgericht · Flexibel · Kritisch · Energiek · Netwerken · Ruimdenkend" data-en="Analytical · People-oriented · Flexible · Critical thinker · Energetic · Networking · Open-minded">Analyserend vermogen · Contactgericht · Flexibel · Kritisch · Energiek · Netwerken · Ruimdenkend</p>
 
 <h2 data-nl="Naast mijn werk" data-en="Beyond work">Naast mijn werk</h2>
 <section class="experience">
 <h3 data-nl="ASV ZHTC" data-en="ASV ZHTC">ASV ZHTC</h3>
 <p class="meta" data-nl="Algemene studentenvereniging Zwols hoger technisch corps" data-en="General student association Zwols hoger technisch corps">Algemene studentenvereniging Zwols hoger technisch corps</p>
 <div class="topics">
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-4-1" data-nl="Vicevoorzitter · 2020 – 2021" data-en="Vice-chair · 2020 – 2021">Vicevoorzitter · 2020 – 2021</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-4-2" data-nl="Voorzitter 44e Bierweek · 2020" data-en="Chair of the 44th Bierweek · 2020">Voorzitter 44e Bierweek · 2020</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-4-3" data-nl="Penningmeester Introductiecommissie" data-en="Treasurer, Introduction Committee">Penningmeester Introductiecommissie</button>
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-4-4" data-nl="Kascommissie · sinds 2022" data-en="Audit committee · since 2022">Kascommissie · sinds 2022</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-4-1" data-tags="management" data-nl="Vicevoorzitter · 2020 – 2021" data-en="Vice-chair · 2020 – 2021">Vicevoorzitter · 2020 – 2021</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-4-2" data-tags="management" data-nl="Voorzitter 44e Bierweek · 2020" data-en="Chair of the 44th Bierweek · 2020">Voorzitter 44e Bierweek · 2020</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-4-3" data-tags="management begeleiding" data-nl="Penningmeester Introductiecommissie" data-en="Treasurer, Introduction Committee">Penningmeester Introductiecommissie</button>
+<button class="topic" type="button" aria-expanded="false" aria-controls="topic-4-4" data-tags="" data-nl="Kascommissie · sinds 2022" data-en="Audit committee · since 2022">Kascommissie · sinds 2022</button>
 </div>
 <div class="topic-panel" id="topic-4-1" hidden>
 <h4 data-nl="Vicevoorzitter · 2020 – 2021" data-en="Vice-chair · 2020 – 2021">Vicevoorzitter · 2020 – 2021</h4>
@@ -160,18 +188,25 @@
 <p data-nl="Controleert samen met een medelid de uitgaven en boekhouding van de penningmeester (omzet circa € 130.000) en is mentor en spiegel bij lastige financiële vraagstukken." data-en="Together with a fellow member, checks the treasurer&#x27;s spending and bookkeeping (revenue of about € 130,000) and acts as mentor and sounding board on difficult financial questions.">Controleert samen met een medelid de uitgaven en boekhouding van de penningmeester (omzet circa € 130.000) en is mentor en spiegel bij lastige financiële vraagstukken.</p>
 </div>
 </section>
-<section class="experience">
-<h3 data-nl="Scoutinggroep IJsselgroep Zwolle" data-en="Scoutinggroep IJsselgroep Zwolle">Scoutinggroep IJsselgroep Zwolle</h3>
-<p class="meta" data-nl="Leidinggevende · 2013 – 2018" data-en="Leader · 2013 – 2018">Leidinggevende · 2013 – 2018</p>
-<div class="topics">
-<button class="topic" type="button" aria-expanded="false" aria-controls="topic-5-1" data-nl="Welpen en Scouts" data-en="Cubs and Scouts">Welpen en Scouts</button>
-</div>
-<div class="topic-panel" id="topic-5-1" hidden>
-<h4 data-nl="Welpen en Scouts" data-en="Cubs and Scouts">Welpen en Scouts</h4>
-<p data-nl="Vijf jaar actief leiding gegeven: wekelijks een activiteit voor 20 tot 30 kinderen en meerdere kampen met circa 50 kinderen." data-en="Five years as an active leader: a weekly activity for 20 to 30 children and several camps with about 50 children.">Vijf jaar actief leiding gegeven: wekelijks een activiteit voor 20 tot 30 kinderen en meerdere kampen met circa 50 kinderen.</p>
-</div>
-</section>
 </main>
+<aside class="cv-aside" aria-labelledby="wie-is-bart">
+<!-- Persoonlijke teksten: aangeleverd door Bart -->
+<h2 id="wie-is-bart" data-nl="Wie is Bart?" data-en="Who is Bart?">Wie is Bart?</h2>
+<p class="cv-aside-intro" data-nl="Naast mijn werk ben ik iemand die van gezelligheid houdt. Je vindt me op de golfbaan, op de motor of achter een logistieke game, en af en toe pak ik een hobbyproject op." data-en="Outside work I enjoy good company. You will find me on the golf course, on my motorbike or playing a logistics game, and every now and then I take on a hobby project.">Naast mijn werk ben ik iemand die van gezelligheid houdt. Je vindt me op de golfbaan, op de motor of achter een logistieke game, en af en toe pak ik een hobbyproject op.</p>
+<div class="hobbies">
+<button type="button" class="hobby" aria-expanded="false" aria-controls="hobby-1"><span data-nl="Gezelligheid" data-en="Good company">Gezelligheid</span></button>
+<p id="hobby-1" class="hobby-text" hidden data-nl="Ik trek graag op met vrienden, kook graag voor ze en drink graag een borrel mee." data-en="I love spending time with friends, cooking for them and having a drink together.">Ik trek graag op met vrienden, kook graag voor ze en drink graag een borrel mee.</p>
+<button type="button" class="hobby" aria-expanded="false" aria-controls="hobby-2"><span data-nl="Golf" data-en="Golf">Golf</span></button>
+<p id="hobby-2" class="hobby-text" hidden data-nl="Ik golf ongeveer drie jaar bij Golfclub Zwolle en leer daar veel over hoe belangrijk mentale rust is." data-en="I have been playing golf at Golfclub Zwolle for about three years, and it teaches me a lot about how important a calm mind is.">Ik golf ongeveer drie jaar bij Golfclub Zwolle en leer daar veel over hoe belangrijk mentale rust is.</p>
+<button type="button" class="hobby" aria-expanded="false" aria-controls="hobby-3"><span data-nl="Motorrijden" data-en="Motorcycling">Motorrijden</span></button>
+<p id="hobby-3" class="hobby-text" hidden data-nl="Ik rijd al bijna zeven jaar motor, al kom ik er de laatste tijd minder aan toe." data-en="I have been riding motorcycles for almost seven years, although I get round to it less these days.">Ik rijd al bijna zeven jaar motor, al kom ik er de laatste tijd minder aan toe.</p>
+<button type="button" class="hobby" aria-expanded="false" aria-controls="hobby-4"><span data-nl="Logistieke games" data-en="Logistics games">Logistieke games</span></button>
+<p id="hobby-4" class="hobby-text" hidden data-nl="Bijna elke dag game ik online met vrienden: sociale spellen, of ik duik in een logistiek spel zoals Timberborn, Anno, Captain of Industry, Tropico of Cities: Skylines." data-en="Almost every day I game online with friends: social games, or I dive into a logistics game such as Timberborn, Anno, Captain of Industry, Tropico or Cities: Skylines.">Bijna elke dag game ik online met vrienden: sociale spellen, of ik duik in een logistiek spel zoals Timberborn, Anno, Captain of Industry, Tropico of Cities: Skylines.</p>
+<button type="button" class="hobby" aria-expanded="false" aria-controls="hobby-5"><span data-nl="Hobbyprojecten" data-en="Hobby projects">Hobbyprojecten</span></button>
+<p id="hobby-5" class="hobby-text" hidden data-nl="Mijn hobbyprojecten vind je op de voorpagina van deze site, rond mijn CV." data-en="You can find my hobby projects on the home page of this site, around my CV.">Mijn hobbyprojecten vind je op de voorpagina van deze site, rond mijn CV.</p>
+</div>
+</aside>
+</div>
 </div>
 <script src="script.js" defer></script>
 </body>
