@@ -34,25 +34,35 @@ h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(
 .n4 { grid-column:3; grid-row:1; } .n5 { grid-column:3; grid-row:2; } .n6 { grid-column:3; grid-row:3; }
 .construction { margin:48px 0 0; border-top:1px solid #f0d98a; background:repeating-linear-gradient(45deg,#fff8e4,#fff8e4 14px,#fdf0c4 14px,#fdf0c4 28px); color:var(--ink); border-radius:10px; padding:14px 18px; text-align:center; }
 
-/* PROTOTYPE: bubbel-stijl voor side projecten, test 1 */
-.node.is-bubble { min-height:124px; display:flex; align-items:center; justify-content:flex-end; background:none; border:0; padding:0; }
-.bubble { position:relative; flex:none; width:14px; height:14px; margin:0; padding:0; border:0; border-radius:50%; background:none; color:var(--accent); font:inherit; cursor:pointer; transition:width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1); }
-.bubble::before { content:""; position:absolute; inset:-10px; border-radius:50%; }
-.bubble .dot { position:absolute; inset:0; border-radius:50%; background:var(--accent); border:2px solid var(--accent); transition:background-color .3s, border-color .3s, box-shadow .3s; }
+/* PROTOTYPE: bubbel-stijl voor side projecten (test 1 en bruiloft) */
+/* De link/knop (.bubble-hit) vult de hele node-box; de bubbel zit rechts erin verankerd. */
+.node.is-bubble { min-height:124px; background:none; border:0; padding:0; }
+.bubble-hit { position:absolute; inset:0; display:flex; align-items:center; justify-content:flex-end; margin:0; padding:0; border:0; border-radius:12px; background:none; color:var(--accent); font:inherit; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.bubble-hit:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.bubble-hit:active .bubble { animation:pop .4s ease-out; }
+.bubble-hit:active .dot { animation:ripple .6s ease-out; }
+.bubble { position:relative; flex:none; width:14px; height:14px; margin:0; padding:0; border-radius:50%; transition:width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1); }
+.bubble .dot { position:absolute; inset:0; border-radius:50%; background:var(--dot-img, var(--accent)); border:2px solid var(--accent); transition:background-color .3s, border-color .3s, box-shadow .3s; }
 .bubble::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--accent); opacity:0; pointer-events:none; z-index:-1; }
-.bubble .bubble-label { position:absolute; top:50%; right:calc(100% + 12px); transform:translateY(-50%); white-space:nowrap; font-size:.9rem; font-weight:600; color:var(--accent); pointer-events:none; z-index:1; transition:right .35s cubic-bezier(.2,.8,.2,1), font-size .35s, transform .35s; }
-.bubble:hover, .bubble:focus-visible { width:124px; height:124px; }
-.bubble:focus-visible { border-radius:50%; }
-.bubble:hover .dot, .bubble:focus-visible .dot { background:#fff; border-color:var(--accent); box-shadow:0 12px 30px rgba(37,64,168,.28); }
-.bubble:hover .bubble-label, .bubble:focus-visible .bubble-label { right:50%; transform:translate(50%,-50%); font-size:1rem; }
-.bubble:hover::after, .bubble:focus-visible::after { animation:pulse 2.4s ease-out .35s infinite; }
-.bubble:active, .bubble:focus-visible { animation:pop .4s ease-out; }
-.bubble:active .dot { animation:ripple .6s ease-out; }
+.bubble .bubble-label { position:absolute; top:50%; right:calc(100% + 12px); transform:translateY(-50%); white-space:nowrap; font-size:.9rem; font-weight:600; color:var(--accent); pointer-events:none; z-index:1; transition:right .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1), font-size .35s, transform .35s, color .3s; }
+
+/* Gegroeid: hover ergens in de node-box, of toetsenbord-focus op de link */
+.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble { width:124px; height:124px; }
+.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble .dot { background:var(--dot-img, #fff); border-color:var(--dot-edge, var(--accent)); box-shadow:0 12px 30px rgba(37,64,168,.28); }
+.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble .bubble-label { right:50%; transform:translate(50%,-50%); font-size:1rem; }
+.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble::after { animation:pulse 2.4s ease-out .35s infinite; }
+.node.is-bubble:has(.bubble-hit:focus-visible) .bubble { animation:pop .4s ease-out; }
+
 @keyframes pulse { 0% { transform:scale(1); opacity:.55; } 100% { transform:scale(1.35); opacity:0; } }
 @keyframes pop { 0% { transform:scale(1); } 35% { transform:scale(.86); } 70% { transform:scale(1.07); } 100% { transform:scale(1); } }
 @keyframes ripple { from { box-shadow:0 0 0 0 rgba(37,64,168,.5); } to { box-shadow:0 0 0 24px rgba(37,64,168,0); } }
 
-@media (max-width:760px) {
+/* SIDE PROJECT: bruiloft (foto-bubbel, link naar bruiloft/) */
+.bubble-photo { --dot-img:linear-gradient(to top, rgba(12,16,44,.6), rgba(12,16,44,0) 55%), url(bruiloft/img/bubble.jpg) center / cover no-repeat; --dot-edge:#fff; }
+.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble-photo .bubble-label { top:calc(100% - 36px); width:98px; white-space:normal; text-align:center; line-height:1.15; font-size:.85rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+
+/* Geen hover (touch) of smal scherm: bubbel altijd gegroeid, hele rij is tikbaar */
+@media (hover:none), (max-width:760px) {
   main { padding:16px 16px 60px; }
   .banner { padding:32px 20px; }
   h1 { font-size:1.7rem; }
@@ -62,24 +72,19 @@ h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(
   .center { order:0; }
   .n1 { order:1; } .n2 { order:2; } .n3 { order:3; }
   .n4 { order:4; } .n5 { order:5; } .n6 { order:6; }
-  .node.is-bubble { justify-content:flex-start; padding-left:18px; }
-  .bubble .bubble-label { right:auto; left:calc(100% + 12px); }
-  .bubble:hover .bubble-label, .bubble:focus-visible .bubble-label { right:auto; left:50%; transform:translate(-50%,-50%); }
+
+  .node.is-bubble { min-height:124px; }
+  .node.is-bubble .bubble-hit { justify-content:flex-start; padding-left:18px; }
+  .node.is-bubble .bubble { width:124px; height:124px; }
+  .node.is-bubble .bubble .dot { background:var(--dot-img, #fff); border-color:var(--dot-edge, var(--accent)); box-shadow:0 12px 30px rgba(37,64,168,.28); }
+  .node.is-bubble .bubble .bubble-label { right:auto; left:50%; transform:translate(-50%,-50%); font-size:1rem; }
+  .node.is-bubble .bubble-photo .bubble-label { top:calc(100% - 36px); width:98px; white-space:normal; text-align:center; line-height:1.15; font-size:.85rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble:hover::after, .bubble:focus-visible::after, .bubble:active, .bubble:focus-visible, .bubble:active .dot { animation:none; }
+  .bubble, .bubble .dot, .bubble .bubble-label { transition:none; }
   .bubble::after { display:none; }
-}
-
-/* SIDE PROJECT: bruiloft (foto-bubbel, link naar bruiloft/) */
-.bubble-photo { text-decoration:none; }
-.bubble-photo:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:50%; }
-.bubble-photo .dot, .bubble-photo:hover .dot, .bubble-photo:focus-visible .dot { background:linear-gradient(to top, rgba(12,16,44,.6), rgba(12,16,44,0) 55%), url(bruiloft/img/bubble.jpg) center / cover no-repeat; border-color:var(--accent); }
-.bubble-photo:hover .dot, .bubble-photo:focus-visible .dot { border-color:#fff; }
-.bubble-photo .bubble-label { transition:right .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1), font-size .35s, transform .35s, color .3s; }
-.bubble-photo:hover .bubble-label, .bubble-photo:focus-visible .bubble-label { right:50%; top:calc(100% - 36px); width:98px; white-space:normal; text-align:center; line-height:1.15; font-size:.85rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.6); transform:translate(50%,-50%); }
-
-@media (max-width:760px) {
-  .bubble-photo:hover .bubble-label, .bubble-photo:focus-visible .bubble-label { right:auto; left:50%; transform:translate(-50%,-50%); }
+  .bubble-hit:active .bubble, .bubble-hit:active .dot,
+  .node.is-bubble:has(.bubble-hit:focus-visible) .bubble,
+  .node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble::after { animation:none; }
 }
