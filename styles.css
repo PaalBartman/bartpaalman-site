@@ -176,3 +176,14 @@ html:not(.js) .hobby-text[hidden] { display: block; }
   .hobbies { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .hobby { width: 104px; height: 104px; }
 }
+
+/* Hobby-bubbel met foto: zet class="hobby hobby-photo" en style="--img:url(img/...)" op de knop */
+.hobby.hobby-photo {
+  color: #fff; border-color: var(--card); align-items: flex-end; padding-bottom: 0.9rem;
+  background: linear-gradient(to top, rgba(12, 16, 44, 0.7), rgba(12, 16, 44, 0) 60%), var(--img) center / cover no-repeat;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); box-shadow: 0 0 0 1.5px var(--accent);
+}
+.hobby.hobby-photo[aria-expanded="true"] {
+  background: linear-gradient(to top, rgba(37, 64, 168, 0.85), rgba(37, 64, 168, 0.25) 70%), var(--img) center / cover no-repeat;
+  box-shadow: 0 0 0 3px var(--accent);
+}
