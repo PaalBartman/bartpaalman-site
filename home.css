@@ -88,3 +88,7 @@ h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(
   .node.is-bubble:has(.bubble-hit:focus-visible) .bubble,
   .node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble::after { animation:none; }
 }
+
+/* Lang label "Energiedashboard" past zo binnen de gegroeide bubbel */
+.node.n1.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble .bubble-label { font-size:.8rem; }
+@media (hover:none), (max-width:760px) { .node.n1.is-bubble .bubble .bubble-label { font-size:.8rem; } }
