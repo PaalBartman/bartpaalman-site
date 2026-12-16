@@ -19,6 +19,7 @@ h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(
 .projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; align-items:start; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:14px; padding:24px 28px; }
 .center { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); column-gap:40px; row-gap:6px; align-items:start; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:14px; padding:24px 28px; }
 .center h3 { grid-column:1; font-size:1.15rem; margin:0; }
+.center > p.cv-invite { color:var(--ink); font-weight:500; margin-top:8px; }
 .center > p { grid-column:1; margin:0; color:var(--muted); font-size:.92rem; max-width:68ch; }
 .btn { grid-column:1; justify-self:start; display:inline-block; padding:12px 22px; background:var(--accent); color:#fff; text-decoration:none; border-radius:8px; font-weight:500; white-space:nowrap; margin-top:10px; box-shadow:0 6px 18px rgba(37,64,168,.25); }
 .btn:hover { opacity:.88; }
@@ -42,6 +43,9 @@ h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(
 .bubble::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--accent); opacity:0; pointer-events:none; z-index:-1; }
 .bubble .bubble-label { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; font-size:1rem; font-weight:600; color:var(--accent); pointer-events:none; z-index:1; }
 .node.n1.is-bubble .bubble .bubble-label { font-size:.8rem; }
+/* Binnenkort beschikbaar: geelzwarte waarschuwingsrand */
+.node.n1.is-bubble .bubble .dot { border:6px solid transparent; background:linear-gradient(#fff,#fff) padding-box, repeating-conic-gradient(#f5c400 0 7.5deg,#1b1b1f 7.5deg 15deg) border-box; }
+.node.n7.is-bubble .bubble .bubble-label { width:96px; white-space:normal; text-align:center; line-height:1.15; }
 
 /* Hover en toetsenbordfocus: de bubbel groeit iets en pulseert */
 .node.is-bubble:has(.bubble-hit:focus-visible) .bubble { width:136px; height:136px; animation:pop .4s ease-out; }
@@ -51,6 +55,10 @@ h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(
   .node.is-bubble:hover .bubble .dot { box-shadow:0 16px 36px rgba(37,64,168,.34); }
   .node.is-bubble:hover .bubble::after { animation:pulse 2.4s ease-out .35s infinite; }
 }
+
+.bubble-info { position:absolute; left:50%; top:calc(100% - 6px); transform:translateX(-50%); width:200px; z-index:5; padding:10px 14px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 10px 28px rgba(27,27,31,.14); font-size:.85rem; line-height:1.4; color:var(--muted); text-align:center; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s, visibility .2s; }
+.node.is-bubble:has(.bubble-hit:focus-visible) .bubble-info { opacity:1; visibility:visible; }
+@media (hover:hover) { .node.is-bubble:hover .bubble-info { opacity:1; visibility:visible; } }
 
 @keyframes pulse { 0% { transform:scale(1); opacity:.55; } 100% { transform:scale(1.2); opacity:0; } }
 @keyframes pop { 0% { transform:scale(1); } 35% { transform:scale(.86); } 70% { transform:scale(1.07); } 100% { transform:scale(1); } }

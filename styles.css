@@ -78,6 +78,13 @@ h3 { font-size: 1.15rem; margin: 0; }
 }
 .topic:hover { background: var(--accent-soft-hover); }
 .topic[aria-expanded="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.topic-all {
+  font: inherit; font-size: 0.875rem; cursor: pointer; padding: 0.3rem 0.8rem; border-radius: 999px;
+  background: var(--card); color: var(--accent); border: 1px solid var(--accent);
+}
+.topic-all:hover { background: var(--accent-soft); }
+.topic-all[aria-expanded="true"] { background: var(--accent); color: var(--accent-text); }
+.js .experience.show-all .topic-panel:not([hidden]) h4 { display: block; }
 .tag-filter {
   background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent);
   border-radius: 14px; padding: 22px 24px; margin: 2rem 0 0; overflow-wrap: break-word;

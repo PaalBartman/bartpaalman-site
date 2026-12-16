@@ -35,9 +35,41 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
+  function setAll(entry, open) {
+    var allBtn = entry.querySelector('button.topic-all');
+    entry.classList.toggle('show-all', open);
+    if (allBtn) allBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    entry.querySelectorAll('button.topic').forEach(function (b) {
+      setTopic(b, open && !b.hasAttribute('data-tf-off'));
+    });
+  }
+
+  function addAllButtons() {
+    document.querySelectorAll('section.experience').forEach(function (entry) {
+      var first = entry.querySelector('.topics');
+      if (!first || !entry.querySelector('button.topic')) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'topic-all';
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('data-nl', 'Alle tekst');
+      b.setAttribute('data-en', 'All text');
+      b.textContent = 'Alle tekst';
+      b.addEventListener('click', function () {
+        setAll(entry, !entry.classList.contains('show-all'));
+      });
+      first.insertBefore(b, first.firstChild);
+    });
+  }
+
   function toggleTopic(btn) {
-    var opening = btn.getAttribute('aria-expanded') !== 'true';
     var entry = btn.closest('.experience');
+    if (entry && entry.classList.contains('show-all')) {
+      setAll(entry, false);
+      setTopic(btn, true);
+      return;
+    }
+    var opening = btn.getAttribute('aria-expanded') !== 'true';
     if (opening && entry) {
       entry.querySelectorAll('button.topic[aria-expanded="true"]').forEach(function (other) {
         setTopic(other, false);
@@ -221,6 +253,8 @@
         toggleHobby(btn);
       });
     });
+    addAllButtons();
+    setLanguage(document.documentElement.lang === 'en' ? 'en' : 'nl');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
