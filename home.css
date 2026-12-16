@@ -8,87 +8,80 @@ header { display:flex; justify-content:space-between; align-items:center; max-wi
 .lang-switch button[aria-pressed="true"] { color:var(--ink); font-weight:600; }
 button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
 main { max-width:960px; margin:0 auto; padding:24px 24px 80px; }
-.banner { background:var(--card); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:14px; padding:44px 32px; display:grid; justify-items:center; text-align:center; gap:18px; }
-.photo { width:140px; height:140px; border-radius:50%; object-fit:cover; background:#e9ebf3; display:grid; place-items:center; color:var(--muted); font-size:.85rem; border:1px solid var(--line); }
+.banner { background:var(--card); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:14px; padding:28px 32px; display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:32px; row-gap:4px; }
+.photo { grid-row:1 / span 3; width:120px; height:120px; border-radius:50%; object-fit:cover; background:#e9ebf3; border:1px solid var(--line); }
+.banner > :not(.photo) { grid-column:2; }
 h1 { font-size:2rem; margin:0; letter-spacing:-.01em; }
 .role { color:var(--accent); font-weight:500; margin:0; }
-.summary { color:var(--muted); max-width:620px; margin:0; }
-h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin:48px 0 18px; font-weight:600; text-align:center; }
-.web { display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:22px 56px; align-items:center; }
-.center { grid-column:2; grid-row:1 / span 3; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:14px; padding:24px 22px; }
-.center h3 { font-size:1.15rem; margin:0; }
-.center > p { margin:6px 0 0; color:var(--muted); font-size:.92rem; }
-.btn { display:inline-block; padding:12px 22px; background:var(--accent); color:#fff; text-decoration:none; border-radius:8px; font-weight:500; white-space:nowrap; margin-top:14px; box-shadow:0 6px 18px rgba(37,64,168,.25); }
+.summary { color:var(--muted); max-width:62ch; margin:6px 0 0; }
+
+h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin:40px 0 16px; font-weight:600; text-align:center; }
+.projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; align-items:start; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:14px; padding:24px 28px; }
+.center { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); column-gap:40px; row-gap:6px; align-items:start; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:14px; padding:24px 28px; }
+.center h3 { grid-column:1; font-size:1.15rem; margin:0; }
+.center > p { grid-column:1; margin:0; color:var(--muted); font-size:.92rem; max-width:68ch; }
+.btn { grid-column:1; justify-self:start; display:inline-block; padding:12px 22px; background:var(--accent); color:#fff; text-decoration:none; border-radius:8px; font-weight:500; white-space:nowrap; margin-top:10px; box-shadow:0 6px 18px rgba(37,64,168,.25); }
 .btn:hover { opacity:.88; }
 .btn:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.tags-label { font-size:.8rem; color:var(--muted); margin-top:16px; }
-.tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.tags-label { grid-column:2; grid-row:1; font-size:.8rem; color:var(--muted); }
+.tags { grid-column:2; grid-row:2 / span 3; display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
 .tag { font-size:.82rem; padding:5px 11px; border-radius:999px; background:#eef2fc; color:var(--accent); border:1px solid #d6def5; }
 .node { position:relative; background:var(--card); border:1px dashed #c9cfe6; border-radius:12px; padding:16px 18px; }
 .node h3 { font-size:.98rem; margin:0; }
 .node p { margin:4px 0 0; color:var(--muted); font-size:.88rem; }
-.node.left::after, .node.right::after { content:""; position:absolute; top:50%; width:56px; border-top:1px dashed #9aa6d6; }
-.node.left::after { right:-56px; }
-.node.right::after { left:-56px; }
-.n1 { grid-column:1; grid-row:1; } .n2 { grid-column:1; grid-row:2; } .n3 { grid-column:1; grid-row:3; }
-.n4 { grid-column:3; grid-row:1; } .n5 { grid-column:3; grid-row:2; } .n6 { grid-column:3; grid-row:3; }
 .construction { margin:48px 0 0; border-top:1px solid #f0d98a; background:repeating-linear-gradient(45deg,#fff8e4,#fff8e4 14px,#fdf0c4 14px,#fdf0c4 28px); color:var(--ink); border-radius:10px; padding:14px 18px; text-align:center; }
 
-/* PROTOTYPE: bubbel-stijl voor side projecten (test 1 en bruiloft) */
-/* De link/knop (.bubble-hit) vult de hele node-box; de bubbel zit rechts erin verankerd. */
-.node.is-bubble { min-height:124px; background:none; border:0; padding:0; }
-.bubble-hit { position:absolute; inset:0; display:flex; align-items:center; justify-content:flex-end; margin:0; padding:0; border:0; border-radius:12px; background:none; color:var(--accent); font:inherit; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+/* Side projecten: bubbels op rustgrootte, label erin. De link/knop (.bubble-hit) vult de hele node-box. */
+.node.is-bubble { min-height:148px; background:none; border:0; padding:0; }
+.bubble-hit { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; margin:0; padding:0; border:0; border-radius:12px; background:none; color:var(--accent); font:inherit; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .bubble-hit:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .bubble-hit:active .bubble { animation:pop .4s ease-out; }
 .bubble-hit:active .dot { animation:ripple .6s ease-out; }
-.bubble { position:relative; flex:none; width:14px; height:14px; margin:0; padding:0; border-radius:50%; transition:width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1); }
-.bubble .dot { position:absolute; inset:0; border-radius:50%; background:var(--dot-img, var(--accent)); border:2px solid var(--accent); transition:background-color .3s, border-color .3s, box-shadow .3s; }
+.bubble { position:relative; flex:none; width:124px; height:124px; margin:0; padding:0; border-radius:50%; transition:width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1); }
+.bubble .dot { position:absolute; inset:0; border-radius:50%; background:var(--dot-img, #fff); border:2px solid var(--dot-edge, var(--accent)); box-shadow:0 12px 30px rgba(37,64,168,.28); transition:box-shadow .3s; }
 .bubble::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--accent); opacity:0; pointer-events:none; z-index:-1; }
-.bubble .bubble-label { position:absolute; top:50%; right:calc(100% + 12px); transform:translateY(-50%); white-space:nowrap; font-size:.9rem; font-weight:600; color:var(--accent); pointer-events:none; z-index:1; transition:right .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1), font-size .35s, transform .35s, color .3s; }
+.bubble .bubble-label { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; font-size:1rem; font-weight:600; color:var(--accent); pointer-events:none; z-index:1; }
+.node.n1.is-bubble .bubble .bubble-label { font-size:.8rem; }
 
-/* Gegroeid: hover ergens in de node-box, of toetsenbord-focus op de link */
-.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble { width:124px; height:124px; }
-.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble .dot { background:var(--dot-img, #fff); border-color:var(--dot-edge, var(--accent)); box-shadow:0 12px 30px rgba(37,64,168,.28); }
-.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble .bubble-label { right:50%; transform:translate(50%,-50%); font-size:1rem; }
-.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble::after { animation:pulse 2.4s ease-out .35s infinite; }
-.node.is-bubble:has(.bubble-hit:focus-visible) .bubble { animation:pop .4s ease-out; }
+/* Hover en toetsenbordfocus: de bubbel groeit iets en pulseert */
+.node.is-bubble:has(.bubble-hit:focus-visible) .bubble { width:136px; height:136px; animation:pop .4s ease-out; }
+.node.is-bubble:has(.bubble-hit:focus-visible) .bubble::after { animation:pulse 2.4s ease-out .35s infinite; }
+@media (hover:hover) {
+  .node.is-bubble:hover .bubble { width:136px; height:136px; }
+  .node.is-bubble:hover .bubble .dot { box-shadow:0 16px 36px rgba(37,64,168,.34); }
+  .node.is-bubble:hover .bubble::after { animation:pulse 2.4s ease-out .35s infinite; }
+}
 
-@keyframes pulse { 0% { transform:scale(1); opacity:.55; } 100% { transform:scale(1.35); opacity:0; } }
+@keyframes pulse { 0% { transform:scale(1); opacity:.55; } 100% { transform:scale(1.2); opacity:0; } }
 @keyframes pop { 0% { transform:scale(1); } 35% { transform:scale(.86); } 70% { transform:scale(1.07); } 100% { transform:scale(1); } }
 @keyframes ripple { from { box-shadow:0 0 0 0 rgba(37,64,168,.5); } to { box-shadow:0 0 0 24px rgba(37,64,168,0); } }
 
 /* SIDE PROJECT: bruiloft (foto-bubbel, link naar bruiloft/) */
 .bubble-photo { --dot-img:linear-gradient(to top, rgba(12,16,44,.6), rgba(12,16,44,0) 55%), url(bruiloft/img/bubble.jpg) center / cover no-repeat; --dot-edge:#fff; }
-.node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble-photo .bubble-label { top:calc(100% - 36px); width:98px; white-space:normal; text-align:center; line-height:1.15; font-size:.85rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+.bubble-photo .bubble-label { top:calc(100% - 36px); width:98px; white-space:normal; text-align:center; line-height:1.15; font-size:.85rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.6); }
 
-/* Geen hover (touch) of smal scherm: bubbel altijd gegroeid, hele rij is tikbaar */
-@media (hover:none), (max-width:760px) {
+/* Smal scherm: alles in een kolom, bubbels links uitgelijnd (volgt in adapt) */
+@media (max-width:760px) {
   main { padding:16px 16px 60px; }
-  .banner { padding:32px 20px; }
+  .banner { grid-template-columns:minmax(0,1fr); justify-items:center; text-align:center; padding:32px 20px; row-gap:18px; }
+  .photo { grid-row:auto; width:140px; height:140px; }
+  .banner > :not(.photo) { grid-column:1; }
+  .summary { margin:0; }
   h1 { font-size:1.7rem; }
-  .web { grid-template-columns:minmax(0,1fr); gap:14px; }
-  .center, .node { grid-column:auto; grid-row:auto; }
-  .node.left::after, .node.right::after { display:none; }
-  .center { order:0; }
-  .n1 { order:1; } .n2 { order:2; } .n3 { order:3; }
-  .n4 { order:4; } .n5 { order:5; } .n6 { order:6; }
+  h2 { margin:32px 0 14px; }
+  .projects { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; padding:24px 22px; }
+  .center { grid-template-columns:minmax(0,1fr); padding:24px 22px; }
+  .center h3, .center > p, .btn, .tags-label, .tags { grid-column:1; grid-row:auto; }
+  .tags-label { margin-top:16px; }
+  .tags { margin-top:2px; }
+  .btn { margin-top:14px; }
+  .node.is-bubble { min-height:136px; }
 
-  .node.is-bubble { min-height:124px; }
-  .node.is-bubble .bubble-hit { justify-content:flex-start; padding-left:18px; }
-  .node.is-bubble .bubble { width:124px; height:124px; }
-  .node.is-bubble .bubble .dot { background:var(--dot-img, #fff); border-color:var(--dot-edge, var(--accent)); box-shadow:0 12px 30px rgba(37,64,168,.28); }
-  .node.is-bubble .bubble .bubble-label { right:auto; left:50%; transform:translate(-50%,-50%); font-size:1rem; }
-  .node.is-bubble .bubble-photo .bubble-label { top:calc(100% - 36px); width:98px; white-space:normal; text-align:center; line-height:1.15; font-size:.85rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble, .bubble .dot, .bubble .bubble-label { transition:none; }
+  .bubble, .bubble .dot { transition:none; }
   .bubble::after { display:none; }
   .bubble-hit:active .bubble, .bubble-hit:active .dot,
-  .node.is-bubble:has(.bubble-hit:focus-visible) .bubble,
-  .node.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble::after { animation:none; }
+  .node.is-bubble:has(.bubble-hit:focus-visible) .bubble { animation:none; }
 }
-
-/* Lang label "Energiedashboard" past zo binnen de gegroeide bubbel */
-.node.n1.is-bubble:is(:hover, :has(.bubble-hit:focus-visible)) .bubble .bubble-label { font-size:.8rem; }
-@media (hover:none), (max-width:760px) { .node.n1.is-bubble .bubble .bubble-label { font-size:.8rem; } }
